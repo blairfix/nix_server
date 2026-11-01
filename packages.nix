@@ -66,7 +66,6 @@
 	# spell check
 	aspell
 	aspellDicts.en
-	aspellDicts.en-science
 
 
 	# linode
@@ -89,7 +88,8 @@
 
 	# latex
 	texliveFull
-	texstudio
+	#texliveSmall
+	#texstudio
 
 
 	# text editors and command line tools for text
@@ -127,7 +127,7 @@
 	ffmpeg
 	vlc
 	kazam
-	#zoom-us
+	zoom-us
 
 	# finance
 	#gnucash

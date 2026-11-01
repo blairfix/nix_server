@@ -44,7 +44,7 @@
 		RcppRoll
 		ggcorrplot
 		xlsx
-		sf
+		#sf
 		igraph
 		tidygraph
 		ggraph
@@ -58,7 +58,7 @@
 		profvis
 		matrixStats
 		latex2exp
-		rnaturalearth
+		#rnaturalearth
 		countrycode
 
 		#tidyverse 

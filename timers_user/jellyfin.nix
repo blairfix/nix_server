@@ -1,30 +1,35 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
+
 {
+  virtualisation.docker.enable = true;
 
-    # jellyfin 
-    #----------------------------------------
+  systemd.services.jellyfin-compose = {
+    description = "Pull and start Jellyfin";
+    requires = [ "docker.service" ];
+    after = [ "docker.service" ];
 
-    systemd.timers."jellyfin" = {
-	wantedBy = [ "timers.target" ];
-	timerConfig = {
-	    OnBootSec = "1 m";
-	    Unit = "jellyfin.service";
-	};
+    path = [ pkgs.docker pkgs.docker-compose ];
+
+    serviceConfig = {
+      Type = "oneshot";
+      User = "blair";
+      WorkingDirectory = "/home/blair/Projects/jellyfin";
     };
 
-    systemd.services."jellyfin" = {
-	serviceConfig = {
-	    Type = "simple";
-	    User = "blair";
-	};
+    script = ''
+      docker-compose pull
+      docker-compose up -d
+    '';
+  };
 
-	path = with pkgs; [
-	    docker
-	    docker-compose
-	    bash
-	];
-	script = ''
-	    bash /home/blair/cronjobs/active/jellyfin_start
-	    '';
+  systemd.timers.jellyfin-compose = {
+    description = "Start Jellyfin one minute after boot";
+    wantedBy = [ "timers.target" ];
+
+    timerConfig = {
+      OnBootSec = "1min";
+      Unit = "jellyfin-compose.service";
     };
+  };
 }
+

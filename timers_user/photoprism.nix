@@ -1,30 +1,33 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
+
 {
+  systemd.services.photoprism-compose = {
+    description = "Pull and start PhotoPrism";
+    requires = [ "docker.service" ];
+    after = [ "docker.service" ];
 
-    # photoprism 
-    #----------------------------------------
+    path = [ pkgs.docker pkgs.docker-compose ];
 
-    systemd.timers."photoprism" = {
-	wantedBy = [ "timers.target" ];
-	timerConfig = {
-	    OnBootSec = "1 m";
-	    Unit = "photoprism.service";
-	};
+    serviceConfig = {
+      Type = "oneshot";
+      User = "blair";
+      WorkingDirectory = "/home/blair/Projects/photoprism";
     };
 
-    systemd.services."photoprism" = {
-	serviceConfig = {
-	    Type = "simple";
-	    User = "blair";
-	};
+    script = ''
+      docker-compose pull
+      docker-compose up -d
+    '';
+  };
 
-	path = with pkgs; [
-	    docker
-	    docker-compose
-	    bash
-	];
-	script = ''
-	    bash /home/blair/cronjobs/active/photoprism_start
-	    '';
+  systemd.timers.photoprism-compose = {
+    description = "Start PhotoPrism one minute after boot";
+    wantedBy = [ "timers.target" ];
+
+    timerConfig = {
+      OnBootSec = "1min";
+      Unit = "photoprism-compose.service";
     };
+  };
 }
+

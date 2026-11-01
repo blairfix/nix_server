@@ -1,30 +1,35 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
+
 {
+  virtualisation.docker.enable = true;
 
-    # komga 
-    #----------------------------------------
+  systemd.services.komga-compose = {
+    description = "Pull and start Komga";
+    requires = [ "docker.service" ];
+    after = [ "docker.service" ];
 
-    systemd.timers."komga" = {
-	wantedBy = [ "timers.target" ];
-	timerConfig = {
-	    OnBootSec = "1 m";
-	    Unit = "komga.service";
-	};
+    path = [ pkgs.docker pkgs.docker-compose ];
+
+    serviceConfig = {
+      Type = "oneshot";
+      User = "blair";
+      WorkingDirectory = "/home/blair/Projects/komga";
     };
 
-    systemd.services."komga" = {
-	serviceConfig = {
-	    Type = "simple";
-	    User = "blair";
-	};
+    script = ''
+      docker-compose pull
+      docker-compose up -d
+    '';
+  };
 
-	path = with pkgs; [
-	    docker
-	    docker-compose
-	    bash
-	];
-	script = ''
-	    bash /home/blair/cronjobs/active/komga_start
-	    '';
+  systemd.timers.komga-compose = {
+    description = "Start Komga one minute after boot";
+    wantedBy = [ "timers.target" ];
+
+    timerConfig = {
+      OnBootSec = "1min";
+      Unit = "komga-compose.service";
     };
+  };
 }
+

@@ -18,7 +18,6 @@
 	    ./samba.nix
 	    ./caddy.nix
 
-
 	    # system timers
 	    ./timers_system/borg_blair.nix
 	    ./timers_system/borg_blair_nas.nix
@@ -43,6 +42,8 @@
 	    ./timers_user/pp_convert.nix
 	    ./timers_user/pp_index.nix
 	    ./timers_user/raid_email.nix
+	    ./timers_user/schoolzone.nix
+	    ./timers_user/schoolzone_caddy.nix
 	    #./timers_user/social_email.nix
 	    #./timers_user/social.nix
 	    ./timers_user/stirling.nix
@@ -62,7 +63,8 @@
     boot.loader.grub = {
 	enable = true;
 	useOSProber = true;
-	device = "/dev/sda";
+	#device = "/dev/sda";
+	device = "/dev/disk/by-id/ata-KINGSTON_SA400S37480G_50026B7785C2A14D";
     };
 
     # kernel

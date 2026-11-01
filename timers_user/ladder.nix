@@ -1,32 +1,35 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
+
 {
+  virtualisation.docker.enable = true;
 
-    # start ladder_start
-    #----------------------------------------
+  systemd.services.ladder-compose = {
+    description = "Pull and start Ladder";
+    requires = [ "docker.service" ];
+    after = [ "docker.service" ];
 
-    systemd.timers."ladder_start" = {
-	wantedBy = [ "timers.target" ];
-	after = ["docker.service" "docker.socket"];
-	timerConfig = {
-	    OnBootSec = "80";
-	    Persistent = "true";
-	    Unit = "ladder_start.service";
-	};
+    path = [ pkgs.docker pkgs.docker-compose ];
+
+    serviceConfig = {
+      Type = "oneshot";
+      User = "blair";
+      WorkingDirectory = "/home/blair/Projects/ladder";
     };
 
-    systemd.services."ladder_start" = {
-	serviceConfig = {
-	    Type = "simple";
-	    User = "blair";
-	};
+    script = ''
+      docker-compose pull
+      docker-compose up -d
+    '';
+  };
 
-	path = with pkgs; [ 
-	    bash
-	    docker
-	    docker-compose
-	];
-	script = ''
-	    bash /home/blair/cronjobs/active/ladder_start
-	    '';
+  systemd.timers.ladder-compose = {
+    description = "Start Ladder one minute after boot";
+    wantedBy = [ "timers.target" ];
+
+    timerConfig = {
+      OnBootSec = "1min";
+      Unit = "ladder-compose.service";
     };
+  };
 }
+

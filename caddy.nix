@@ -42,6 +42,9 @@ services.caddy = {
 	    reverse_proxy 127.0.0.1:4037
 	}
 
+	http://fix-schoolzone.com {
+	    reverse_proxy 127.0.0.1:2015
+	}
 
 	'';
 };

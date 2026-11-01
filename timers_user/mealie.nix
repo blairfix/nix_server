@@ -1,30 +1,35 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
+
 {
+  virtualisation.docker.enable = true;
 
-    # mealie 
-    #----------------------------------------
+  systemd.services.mealie-compose = {
+    description = "Pull and start Mealie";
+    requires = [ "docker.service" ];
+    after = [ "docker.service" ];
 
-    systemd.timers."mealie" = {
-	wantedBy = [ "timers.target" ];
-	timerConfig = {
-	    OnBootSec = "1 m";
-	    Unit = "mealie.service";
-	};
+    path = [ pkgs.docker pkgs.docker-compose ];
+
+    serviceConfig = {
+      Type = "oneshot";
+      User = "blair";
+      WorkingDirectory = "/home/blair/Projects/mealie";
     };
 
-    systemd.services."mealie" = {
-	serviceConfig = {
-	    Type = "simple";
-	    User = "blair";
-	};
+    script = ''
+      docker-compose pull
+      docker-compose up -d
+    '';
+  };
 
-	path = with pkgs; [
-	    docker
-	    docker-compose
-	    bash
-	];
-	script = ''
-	    bash /home/blair/cronjobs/active/mealie_start
-	    '';
+  systemd.timers.mealie-compose = {
+    description = "Start Mealie one minute after boot";
+    wantedBy = [ "timers.target" ];
+
+    timerConfig = {
+      OnBootSec = "1min";
+      Unit = "mealie-compose.service";
     };
+  };
 }
+

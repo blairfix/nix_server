@@ -1,30 +1,35 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
+
 {
+  virtualisation.docker.enable = true;
 
-    # nextcloud 
-    #----------------------------------------
+  systemd.services.nextcloud-compose = {
+    description = "Pull and start Nextcloud";
+    requires = [ "docker.service" ];
+    after = [ "docker.service" ];
 
-    systemd.timers."nextcloud" = {
-	wantedBy = [ "timers.target" ];
-	timerConfig = {
-	    OnBootSec = "1 m";
-	    Unit = "nextcloud.service";
-	};
+    path = [ pkgs.docker pkgs.docker-compose ];
+
+    serviceConfig = {
+      Type = "oneshot";
+      User = "blair";
+      WorkingDirectory = "/home/blair/Projects/nextcloud";
     };
 
-    systemd.services."nextcloud" = {
-	serviceConfig = {
-	    Type = "simple";
-	    User = "blair";
-	};
+    script = ''
+      docker-compose pull
+      docker-compose up -d
+    '';
+  };
 
-	path = with pkgs; [
-	    docker
-	    docker-compose
-	    bash
-	];
-	script = ''
-	    bash /home/blair/cronjobs/active/nextcloud_start
-	    '';
+  systemd.timers.nextcloud-compose = {
+    description = "Start Nextcloud one minute after boot";
+    wantedBy = [ "timers.target" ];
+
+    timerConfig = {
+      OnBootSec = "1min";
+      Unit = "nextcloud-compose.service";
     };
+  };
 }
+
