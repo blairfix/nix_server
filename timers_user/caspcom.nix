@@ -38,7 +38,7 @@
 		 owner = "blairfix";
 		 repo = "bfstr";
 		 rev = "master";
-		 sha256 = "sha256-fixnyiU22NeiB+vAg+1+/Y20pPn7udbtLm0awVzkjzY=";
+		 sha256 = "sha256-AAYmACx20J+k+c0FHo6KJZGyVgTC/cHCyq0UHj5Sn5g=";
 		 };
 		 propagatedBuildInputs = [ Rcpp RcppArmadillo BH ];
 		 })
