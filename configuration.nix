@@ -14,8 +14,8 @@
 	    #./minecraft.nix
 
 	    # server configs
-	    ./transmission.nix
-	    ./samba.nix
+	    #./transmission.nix
+	    #./samba.nix
 	    ./caddy.nix
 
 	    # system timers
@@ -42,13 +42,17 @@
 	    ./timers_user/pp_convert.nix
 	    ./timers_user/pp_index.nix
 	    ./timers_user/raid_email.nix
+
+	    ./timers_user/rss_caddy.nix
+	    ./timers_user/rss_scrape.nix
+
 	    ./timers_user/schoolzone.nix
 	    ./timers_user/schoolzone_caddy.nix
 	    #./timers_user/social_email.nix
 	    #./timers_user/social.nix
 	    ./timers_user/stirling.nix
 	    ./timers_user/sub_calendar.nix
-	    ./timers_user/television.nix
+	    #./timers_user/television.nix
 	    #./timers_user/wordpress.nix
 	    ./timers_user/wp_bak.nix
 

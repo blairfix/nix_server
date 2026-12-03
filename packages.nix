@@ -28,6 +28,7 @@
 	kdePackages.dolphin
 
 	# terminal 
+	arf
 	alacritty 
 	fzf 
 	ripgrep
@@ -41,8 +42,6 @@
 	ncdu
 	xlsx2csv 
 	parted
-	radian
-
 
 	# utilities
 	git

@@ -46,6 +46,10 @@ services.caddy = {
 	    reverse_proxy 127.0.0.1:2015
 	}
 
+	http://fix-rss.com {
+	    reverse_proxy 127.0.0.1:4093
+	}
+
 	'';
 };
 
