@@ -11,6 +11,7 @@
 		hugo
 		rclone
 		linode-cli
+		python3
 	];
 
 	serviceConfig = {
@@ -25,7 +26,7 @@
     systemd.timers.ru-certbot = {
 	wantedBy = [ "timers.target" ];
 	timerConfig = {
-	    OnCalendar = "daily";
+	    OnCalendar = "*-*-* 01:00:00";
 	    Persistent = true;
 	    Unit = "ru-certbot.service";
 	};
