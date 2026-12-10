@@ -11,11 +11,8 @@
 	    ./packages.nix
 	    ./fonts.nix
 	    ./nvim.nix
-	    #./minecraft.nix
 
 	    # server configs
-	    #./transmission.nix
-	    #./samba.nix
 	    ./caddy.nix
 
 	    # system timers
@@ -25,6 +22,9 @@
 	    ./timers_system/borg_media_nas.nix
 	    ./timers_system/bn_email.nix
 	    ./timers_system/camera_sync.nix
+
+	    ./timers_system/certbot_ru.nix
+	    ./timers_system/certbot_sd.nix
 
 
 	    # user timers
@@ -48,12 +48,8 @@
 
 	    ./timers_user/schoolzone.nix
 	    ./timers_user/schoolzone_caddy.nix
-	    #./timers_user/social_email.nix
-	    #./timers_user/social.nix
 	    ./timers_user/stirling.nix
 	    ./timers_user/sub_calendar.nix
-	    #./timers_user/television.nix
-	    #./timers_user/wordpress.nix
 	    ./timers_user/wp_bak.nix
 
 	    # smartfind

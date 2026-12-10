@@ -95,7 +95,7 @@
 	vimPlugins.vim-plug
 	pandoc
 	pandoc-eqnos
-	haskellPackages.pandoc-crossref
+	haskellPackages.pandoc-crossref_0_3_25
 	python311Packages.docx2txt
 	typos
 	proselint
